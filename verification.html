@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Google auth code</title>
+<h1>Copia este código y vuelve a la app</h1>
+<pre id="code" style="font-size:1.2rem"></pre>
+<button id="copy">Copiar</button>
+<script>
+  const qs = new URLSearchParams(window.location.search);
+  const code = qs.get('code') || '(sin código)';
+  document.getElementById('code').textContent = code;
+  document.getElementById('copy').onclick = () => navigator.clipboard.writeText(code);
+</script>
